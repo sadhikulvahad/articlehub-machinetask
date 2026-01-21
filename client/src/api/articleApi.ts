@@ -1,9 +1,10 @@
 import axios from "axios";
 import axiosInstance from "./axiosInstance";
+import { API_ROUTES } from "../constants/apiRoutes";
 
 export const getAllArticles = async (category?: string, tag?: string) => {
     try {
-        const response = await axiosInstance.get("/article", {
+        const response = await axiosInstance.get(API_ROUTES.ARTICLE.BASE, {
             params: { category, tag },
         });
         return response.data.articles;
@@ -19,7 +20,7 @@ export const getAllArticles = async (category?: string, tag?: string) => {
 
 export const getArticleById = async (id: string | undefined) => {
     try {
-        const response = await axiosInstance.get(`/article/${id}`);
+        const response = await axiosInstance.get(API_ROUTES.ARTICLE.BY_ID(id || ""));
         return response
     } catch (error) {
         if (axios.isAxiosError(error)) {
@@ -33,7 +34,7 @@ export const getArticleById = async (id: string | undefined) => {
 
 export const createArticle = async (formData: FormData) => {
     try {
-        const response = await axiosInstance.post("/article", formData, {
+        const response = await axiosInstance.post(API_ROUTES.ARTICLE.BASE, formData, {
             headers: { "Content-Type": "multipart/form-data" },
         });
         return response
@@ -50,7 +51,7 @@ export const createArticle = async (formData: FormData) => {
 // ✅ Update Article
 export const updateArticle = async (id: string, formData: FormData) => {
     try {
-        const response = await axiosInstance.put(`/article/${id}`, formData);
+        const response = await axiosInstance.put(API_ROUTES.ARTICLE.BY_ID(id), formData);
         return response
     } catch (error) {
         if (axios.isAxiosError(error)) {
@@ -65,7 +66,7 @@ export const updateArticle = async (id: string, formData: FormData) => {
 // ✅ Delete Article (soft delete)
 export const deleteArticle = async (id: string) => {
     try {
-        const response = await axiosInstance.delete(`/article/${id}`);
+        const response = await axiosInstance.delete(API_ROUTES.ARTICLE.BY_ID(id));
         return response
     } catch (error) {
         if (axios.isAxiosError(error)) {
@@ -81,7 +82,7 @@ export const deleteArticle = async (id: string) => {
 export const likeArticle = async (articleId: string, userId: string) => {
     try {
 
-        const response = await axiosInstance.put("/article/like", {
+        const response = await axiosInstance.put(API_ROUTES.ARTICLE.LIKE, {
             articleId,
             userId,
         });
@@ -99,7 +100,7 @@ export const likeArticle = async (articleId: string, userId: string) => {
 // ✅ Dislike Article
 export const dislikeArticle = async (articleId: string, userId: string) => {
     try {
-        const response = await axiosInstance.put("/article/dislike", {
+        const response = await axiosInstance.put(API_ROUTES.ARTICLE.DISLIKE, {
             articleId,
             userId,
         });

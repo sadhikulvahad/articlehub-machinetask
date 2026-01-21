@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { GetProfile, UpdateProfile } from "../controller/UserController";
+import UserController  from "../controller/UserController"; 
 
 
 const router = Router()
 
-router.get('/:id', GetProfile)
-router.put('/update', UpdateProfile)
+router.get('/:id', UserController.getProfile)
+router.put('/update', UserController.updateProfile)
 
 export default router;

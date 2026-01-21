@@ -230,6 +230,23 @@ export default function Profile() {
     }
   };
 
+   const categories = [
+    "News",
+    "Blog",
+    "Tutorial",
+    "Opinion",
+    "Case Study",
+    "Announcement",
+  ];
+  const tags = [
+    "Technology",
+    "Finance",
+    "Sports",
+    "Health",
+    "Education",
+    "Travel",
+  ];
+
   return (
     <>
       <Navbar />
@@ -560,14 +577,26 @@ export default function Profile() {
                 <label className="block text-sm font-medium text-gray-300 mb-2">
                   Category
                 </label>
-                <input
-                  type="text"
+                <select
                   value={tempArticle.category}
                   onChange={(e) =>
                     setTempArticle({ ...tempArticle, category: e.target.value })
                   }
                   className="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-gray-100 focus:outline-none focus:border-purple-500"
-                />
+                >
+                  <option value="" disabled>
+                    Select category
+                  </option>
+                  {categories.map((category) => (
+                    <option
+                      key={category}
+                      value={category}
+                      className="bg-gray-800 text-gray-100"
+                    >
+                      {category}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {/* Tag */}
@@ -575,15 +604,26 @@ export default function Profile() {
                 <label className="block text-sm font-medium text-gray-300 mb-2">
                   Tag
                 </label>
-                <input
-                  type="text"
+                <select
                   value={tempArticle.tag}
                   onChange={(e) =>
                     setTempArticle({ ...tempArticle, tag: e.target.value })
                   }
-                  placeholder="Sports, Tech, News"
                   className="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-gray-100 focus:outline-none focus:border-purple-500"
-                />
+                >
+                  <option value="" disabled>
+                    Select tag
+                  </option>
+                  {tags.map((tag) => (
+                    <option
+                      key={tag}
+                      value={tag}
+                      className="bg-gray-800 text-gray-100"
+                    >
+                      {tag}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {/* Image Upload */}

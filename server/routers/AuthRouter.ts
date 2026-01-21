@@ -1,15 +1,12 @@
 import { Router } from "express";
-import { Login, Logout, RefreshToken, ResetPassword, Signup } from "../controller/AuthController";
+import AuthController from "../controller/AuthController"
 
-const router = Router()
+const router = Router();
 
-
-router.post('/login', Login)
-router.post('/signup', Signup)
-router.post('/reset-password', ResetPassword)
-router.post('/refresh-token', RefreshToken)
-router.post('/logout', Logout)
-
-
+router.post("/login", AuthController.login);
+router.post("/signup", AuthController.signup);
+router.post("/reset-password", AuthController.resetPassword);
+router.post("/refresh-token", AuthController.refreshToken);
+router.post("/logout", AuthController.logout);
 
 export default router;

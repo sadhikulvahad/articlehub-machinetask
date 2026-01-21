@@ -17,3 +17,4 @@ export const predefinedCategories = [
     "Case Study",
     "Announcement"
 ];
+

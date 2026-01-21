@@ -1,45 +1,71 @@
 import { Request, Response } from "express";
 import { UserModel } from "../models/UserModel";
 import { comparePassword, hashPassword } from "../middleware/HashPassword";
+import { HttpStatus } from "../constants/enums";
+import { ArticleMessages, CommonMessages, UserMessages } from "../constants/messages";
+import UserService from "../service/UserService";
 
 
-export const GetProfile = async (req: Request, res: Response) => {
-    try {
-        const userId = req.params.id;
+class UserController {
 
-        if (!userId) {
-            return res.status(400).json({ message: "User ID is required" });
+    async getProfile(req: Request, res: Response) {
+        try {
+            const userId = req.params.id;
+
+            if (!userId) {
+                return res.status(HttpStatus.BAD_REQUEST).json({ message: UserMessages.USER_ID_REQUIRED });
+            }
+
+            const user = await UserService.getProfile(userId);
+
+            return res.status(HttpStatus.OK).json({ user });
+        } catch (error: any) {
+            if (error.message === "USER_NOT_FOUND") {
+                return res
+                    .status(HttpStatus.NOT_FOUND)
+                    .json({ message: UserMessages.USER_NOT_FOUND });
+            }
+            res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({ message: CommonMessages.SERVER_ERROR, error })
         }
-
-        const user = await UserModel.findById(userId).select('-password');
-        if (!user) {
-            return res.status(404).json({ message: "User not found" });
-        }
-
-        return res.status(200).json({ user });
-    } catch (error) {
-        res.status(500).json({ message: "Server error", error })
     }
+
+
+    async updateProfile(req: Request, res: Response) {
+        try {
+            const { userId, firstName, lastName, phone, dateOfBirth } = req.body;
+
+            if (!userId) {
+                return res
+                    .status(HttpStatus.BAD_REQUEST)
+                    .json({ message: UserMessages.USER_ID_REQUIRED });
+            }
+
+            const user = await UserService.updateProfile(userId, {
+                firstName,
+                lastName,
+                phone,
+                dateOfBirth
+            });
+
+            return res.status(HttpStatus.OK).json({
+                message: UserMessages.PROFILE_UPDATED,
+                user
+            });
+
+        } catch (error: any) {
+            if (error.message === "USER_NOT_FOUND") {
+                return res
+                    .status(HttpStatus.NOT_FOUND)
+                    .json({ message: UserMessages.USER_NOT_FOUND });
+            }
+
+            return res
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .json({ message: CommonMessages.SERVER_ERROR });
+        }
+    }
+
 }
 
 
-export const UpdateProfile = async (req: Request, res: Response) => {
-    try {
-        const { firstName, lastName, phone, dateOfBirth, userId } = req.body;
-        console.log(req.body);
-        if (!userId) {
-            return res.status(400).json({ message: "User ID is required" });
-        }
-        const updatedUser = await UserModel.findByIdAndUpdate(
-            userId,
-            { firstName, lastName, phone, dateOfBirth },
-            { new: true }
-        ).select('-password');
-        if (!updatedUser) {
-            return res.status(404).json({ message: "User not found" });
-        }
-        return res.status(200).json({ message: "Profile updated successfully", user: updatedUser });
-    } catch (error) {
-        res.status(500).json({ message: "Server error", error })
-    }
-}
+export default new UserController();

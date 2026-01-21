@@ -1,5 +1,6 @@
 import axios from "axios"
 import axiosInstance from "./axiosInstance";
+import { API_ROUTES } from "../constants/apiRoutes";
 
 const API = import.meta.env.VITE_API_BASE_URL || "http://localhost:4500/api";
 
@@ -37,7 +38,7 @@ export const register = async (email: string, phone: string, password: string, d
 
 export const resetPassword = async (id: string | undefined, currentPassword: string, newPassword: string) => {
     try {
-        const response = await axiosInstance.post(`/auth/reset-password`, { id, currentPassword, newPassword }, { withCredentials: true });
+        const response = await axiosInstance.post(API_ROUTES.AUTH.RESET_PASSWORD, { id, currentPassword, newPassword }, { withCredentials: true });
         return response;
     }
     catch (error) {
@@ -54,7 +55,7 @@ export const resetPassword = async (id: string | undefined, currentPassword: str
 
 export const logoutApi = async (token: string) => {
     try {
-        const response = await axiosInstance.post(`/auth/logout`, { token }, { withCredentials: true });
+        const response = await axiosInstance.post(API_ROUTES.AUTH.LOGOUT, { token }, { withCredentials: true });
         return response;
     } catch (error) {
         if (axios.isAxiosError(error)) {

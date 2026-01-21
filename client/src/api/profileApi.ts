@@ -1,10 +1,11 @@
 import axios from "axios";
 import axiosInstance from "./axiosInstance";
+import { API_ROUTES } from "../constants/apiRoutes";
 
 
 export const UpdateProfile = async (firstName: string, lastName: string, phone: string, dateOfBirth: string, userId: string | undefined) => {
     try {
-        const response = await axiosInstance.put(`/profile/update`, { firstName, lastName, phone, dateOfBirth, userId }, { withCredentials: true });
+        const response = await axiosInstance.put(API_ROUTES.USER.UPDATE_PROFILE, { firstName, lastName, phone, dateOfBirth, userId }, { withCredentials: true });
         return response;
     } catch (error) {
         if (axios.isAxiosError(error)) {

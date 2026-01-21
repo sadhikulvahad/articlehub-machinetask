@@ -1,16 +1,18 @@
 import { Router } from "express";
-import { CreateArticle, DeleteArticle, DislikeArticle, GetAllArticles, GetArticleById, LikeArticle, UpdateArticle } from "../controller/ArticleController";
+import ArticleController from "../controller/ArticleController";
 import { upload } from "../middleware/Multer";
 
+const router = Router();
 
-const router = Router()
+router.get("/", ArticleController.getAllArticles);
+router.get("/:id", ArticleController.getArticleById);
 
-router.get('/:id', GetArticleById)
-router.get('/', GetAllArticles)
-router.post('/', upload.single('image'), CreateArticle)
-router.put('/:id', upload.single('image'), UpdateArticle)
-router.delete('/:id', DeleteArticle)
-router.put('/like', LikeArticle)
-router.put('/dislike', DislikeArticle)
+router.post("/", upload.single("image"), ArticleController.createArticle);
+
+router.put("/like", ArticleController.likeArticle);
+router.put("/dislike", ArticleController.dislikeArticle);
+router.put("/:id", upload.single("image"), ArticleController.updateArticle);
+
+router.delete("/:id", ArticleController.deleteArticle);
 
 export default router;
